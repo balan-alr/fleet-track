@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleet Track | Dispatch</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><strong>Fleet<span>Track</span></strong><nav aria-label="Session">
+<button data-mode="demo" aria-pressed="true">Public demo</button>
+<button data-mode="dispatch" aria-pressed="false">Dispatch</button>
+<button data-mode="driver" aria-pressed="false">Driver</button>
+</nav></header>
+<main>
+<section class="title"><div><p class="location">CHENNAI · VIT DEPOT</p><h1>Fleet operations</h1></div><p id="status" role="status">Connecting…</p></section>
+<form id="login" hidden>
+<label id="vehicle-label" hidden>Vehicle <select id="driver-id"><option>T1</option><option>T2</option><option>T3</option></select></label>
+<label>Access token <input id="token" type="password" required autocomplete="off"></label>
+<button class="primary" type="submit">Connect</button>
+<button id="share" type="button" hidden>Share GPS</button>
+</form>
+<div id="dashboard" class="dashboard">
+<section class="panel map-panel" aria-label="Live fleet map">
+<div class="map-top"><strong>Fleet map</strong><button id="recenter" type="button">Center on depot</button></div>
+<div id="map"></div><p id="map-note" role="status">Loading Google Maps…</p>
+</section>
+<aside>
+<section class="panel"><h2>Vehicles</h2><div id="vehicles"></div><p id="eta">Select a vehicle to load its route.</p></section>
+<section class="panel"><h2>Geofence activity</h2><p class="muted">VIT depot · 500 m radius</p><ol id="alerts"></ol></section>
+</aside>
+</div>
+</main>
+</body>
+</html>
